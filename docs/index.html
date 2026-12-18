@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API vs Webhook demo for n8n | Ambuj Sharma</title>
+<meta name="description" content="Free demo shop and two n8n workflows. Send a webhook, break it with a duplicate and a fake payment, then fix both.">
+<link rel="canonical" href="https://webhook.ambujsharma.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="API vs Webhook demo for n8n"><meta property="og:description" content="One payment, two orders. Run the demo shop, see the bug, fix it in n8n."><meta property="og:url" content="https://webhook.ambujsharma.com/"><meta property="og:image" content="https://webhook.ambujsharma.com/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FFD400'/%3E%3Cpath d='M6 12h17l-5-5M26 20H9l5 5' fill='none' stroke='%23111' stroke-width='3.5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:A;font-weight:500;src:url(a5.woff2);font-display:swap}@font-face{font-family:A;font-weight:700;src:url(a7.woff2);font-display:swap}@font-face{font-family:B;src:url(ab.woff2);font-display:swap}@font-face{font-family:M;src:url(m.woff2);font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#111;font:500 18px/1.6 A,system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 20px}header{background:#FFD400;padding:22px 0 60px}.top{display:flex;justify-content:space-between;gap:16px;font-weight:700;margin-bottom:64px}
+a{color:inherit;text-underline-offset:4px}h1{font:400 clamp(44px,9vw,104px)/1 B,sans-serif;letter-spacing:-.03em;margin:0 0 22px;text-wrap:balance}h2{font:400 clamp(28px,4.4vw,42px)/1.1 B,sans-serif;letter-spacing:-.01em;margin:0 0 20px}header p{font-size:21px;max-width:34em;margin:0 0 30px}
+.b{display:inline-block;background:#111;color:#fff;font:700 18px A;padding:15px 24px;border:3px solid #111;border-radius:6px;text-decoration:none;margin:0 10px 10px 0}.b.o{background:none;color:#111}.b:hover{background:#fff;color:#111}a:focus-visible,button:focus-visible{outline:4px solid #1b4fd8;outline-offset:3px}
+section{padding:60px 0;border-bottom:3px solid #111}section:last-of-type{border:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}figure{margin:0}img{width:100%;height:auto;border:3px solid #111;border-radius:6px;display:block}figcaption{margin-top:12px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}ol li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:22px 0;border-top:1px solid #ccc}ol li:before{content:counter(s);font:400 34px/1.1 B;color:#C21F1F}ol p{margin:0 0 10px}
+.c{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#111;color:#fff;border-radius:6px;padding:6px 6px 6px 18px}.c code{overflow-x:auto;white-space:nowrap}code{font:500 .94em M,monospace}.c button{font:700 15px A;min-height:44px;padding:0 16px;background:#FFD400;color:#111;border:0;border-radius:4px;cursor:pointer}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid #ccc;vertical-align:top}.t{overflow-x:auto}.note{border:3px solid #111;border-radius:6px;padding:18px 22px;margin-top:26px}footer{background:#111;color:#fff;padding:34px 0}footer a{margin-right:20px;display:inline-block;padding:6px 0}
+@media(max-width:720px){.two{grid-template-columns:1fr}.top{margin-bottom:40px}section{padding:44px 0}ol li{grid-template-columns:42px minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><div class="top"><a href="https://ambujsharma.com">Ambuj Sharma</a><a href="https://github.com/ambuj90/api-webhook-demo">GitHub</a></div>
+<h1>One payment. Two orders.</h1><p>A small demo shop that sends webhooks to your n8n. Send a payment, break your workflow with a duplicate and a fake, then fix both.</p>
+<a class="b" href="api-webhook-demo.zip" download>Download the demo (zip)</a><a class="b o" href="#run">How to run it</a></div></header>
+<main>
+<section><div class="w"><h2>What you will see</h2><div class="two"><figure><img src="duplicate.jpg" width="1280" height="640" alt="The demo shop sent the same event twice and the n8n orders table has two rows for Advik"><figcaption><b>The bug.</b> Advik paid once. The shop sent the same event twice, and n8n saved two orders.</figcaption></figure><figure><img src="safe.jpg" width="1280" height="640" alt="Three requests were sent, the fake one got 403, and the orders table has one row"><figcaption><b>The fix.</b> Same three requests. The repeat is stopped, the fake gets 403, and one order is saved.</figcaption></figure></div></div></section>
+<section id="run"><div class="w"><h2>Run it on your computer</h2><ol>
+<li><div><p>Install <a href="https://nodejs.org">Node.js 24</a>. Then start n8n in a terminal:</p><div class="c"><code>npx n8n</code><button>Copy</button></div></div></li>
+<li><div><p>Open <code>http://localhost:5678</code> and create your owner account.</p></div></li>
+<li><div><p>Unzip the demo. In a second terminal, open that folder and start the shop:</p><div class="c"><code>node shop.js</code><button>Copy</button></div></div></li>
+<li><div><p>Open <code>http://localhost:4000</code>. Build the webhook in n8n with the path <code>payment</code>, then press New payment.</p></div></li></ol>
+<div class="note"><b>The secret for this demo</b><br>Header Auth name: <code>x-shop-secret</code>. Value: <code>demo-secret-123</code>. Use a long random secret in real work, and check the signature that your payment company sends.</div></div></section>
+<section><div class="w"><h2>What is in the zip</h2><div class="t"><table><tr><th>File</th><th>What it does</th></tr><tr><td><code>shop.js</code></td><td>The yellow demo shop. Needs only Node.js.</td></tr><tr><td><code>workflows/webhook-orders.json</code></td><td>The finished webhook workflow: secret check, duplicate check, save the order.</td></tr><tr><td><code>workflows/call-an-api.json</code></td><td>An API call with Retry On Fail, for HTTP 429.</td></tr><tr><td><code>README.md</code></td><td>Import steps and fixes for common errors.</td></tr></table></div><p>No real money, no real company data. Tested on n8n 2.50.15.</p></div></section>
+</main>
+<footer><div class="w"><a href="https://ambujsharma.com">ambujsharma.com</a><a href="https://www.youtube.com/@ambujsharma7642">YouTube</a><a href="https://github.com/ambuj90">GitHub</a><div>MIT licence. Copyright 2026 Ambuj Sharma. Not affiliated with n8n.</div></div></footer>
+<script>document.querySelectorAll('.c button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1600)})</script>
+</body></html>
