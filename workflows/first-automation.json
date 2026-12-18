@@ -1,11 +1,12 @@
 {
-  "name": "Webhook: payment to order (safe version)",
+  "name": "My first automation: order to thank you",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "payment",
+        "path": "order",
         "authentication": "headerAuth",
+        "responseMode": "responseNode",
         "options": {}
       },
       "type": "n8n-nodes-base.webhook",
@@ -14,9 +15,9 @@
         0,
         0
       ],
-      "id": "29266c77-b618-44dc-aa46-acf895240e91",
+      "id": "30bb52fe-c054-435c-8d73-218f7e062df2",
       "name": "Webhook",
-      "webhookId": "db3e1ece-c71b-4f2f-abd6-8e63c30555e2"
+      "webhookId": "dac0cfda-60f1-406d-9b6d-8847766b9c31"
     },
     {
       "parameters": {
@@ -29,15 +30,15 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "payment_id": "={{ $json.body.payment_id }}",
             "customer": "={{ $json.body.customer }}",
+            "product": "={{ $json.body.product }}",
             "amount": "={{ $json.body.amount }}"
           },
           "matchingColumns": [],
           "schema": [
             {
-              "id": "payment_id",
-              "displayName": "payment_id",
+              "id": "customer",
+              "displayName": "customer",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -46,8 +47,8 @@
               "removed": false
             },
             {
-              "id": "customer",
-              "displayName": "customer",
+              "id": "product",
+              "displayName": "product",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -74,26 +75,26 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        448,
+        224,
         0
       ],
-      "id": "69dd1dee-dbcc-416e-b272-2d62044e1130",
+      "id": "a3ad8348-62e5-4e15-a278-74d85d61d2e6",
       "name": "Insert row"
     },
     {
       "parameters": {
-        "operation": "removeItemsSeenInPreviousExecutions",
-        "dedupeValue": "={{ $json.body.event_id }}",
+        "respondWith": "text",
+        "responseBody": "=Thank you, {{ $json.customer }}! Your order is confirmed.",
         "options": {}
       },
-      "type": "n8n-nodes-base.removeDuplicates",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
       "position": [
-        224,
+        448,
         0
       ],
-      "id": "6972886b-b06c-4124-901c-0e022e730477",
-      "name": "Remove Duplicates"
+      "id": "679f574e-d671-4b0a-919f-d5220d7a5895",
+      "name": "Respond to Webhook"
     }
   ],
   "connections": {
@@ -101,18 +102,18 @@
       "main": [
         [
           {
-            "node": "Remove Duplicates",
+            "node": "Insert row",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Remove Duplicates": {
+    "Insert row": {
       "main": [
         [
           {
-            "node": "Insert row",
+            "node": "Respond to Webhook",
             "type": "main",
             "index": 0
           }
