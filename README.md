@@ -1,6 +1,6 @@
 # API vs Webhook demo (n8n)
 
-Demo page and download: https://webhook.ambujsharma.com
+Demo page and download: https://ambuj90.github.io/api-webhook-demo/
 
 Files for the video "API vs Webhook, step by step in n8n". No real money and no real company data.
 
