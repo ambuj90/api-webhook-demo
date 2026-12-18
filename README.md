@@ -1,49 +1,40 @@
-# API vs Webhook demo (n8n)
+# API vs Webhook: live test shop and n8n workflows
 
-Demo page and download: https://ambuj90.github.io/api-webhook-demo/
+- Live shop: https://webhook.ambujsharma.com/shop/
+- How it works: https://webhook.ambujsharma.com
 
-Files for the video "API vs Webhook, step by step in n8n". No real money and no real company data.
+Paste your n8n webhook URL in the shop, press Pay, and a payment event arrives in your own workflow. Nothing is sold and no payment is taken.
 
-## What is inside
-
-- `shop.js`: the yellow demo shop. It needs only Node.js, no packages.
-- `workflows/webhook-orders.json`: the finished webhook workflow (secret check, duplicate check, save order).
-- `workflows/call-an-api.json`: the API workflow with Retry On Fail.
-
-## What the demo shows
+## What you can test
 
 | Request | First workflow | Safe workflow |
 | --- | --- | --- |
-| New payment | 1 order saved | 1 order saved |
-| Same event again | Second order saved (wrong) | Stopped by Remove Duplicates |
+| Pay | 1 order saved | 1 order saved |
+| Resend the same event | Second order saved (wrong) | Stopped by Remove Duplicates |
 | Fake payment, no secret | Saved as a real order (wrong) | 403, not let in |
 
-## Run it on your computer
+## What is inside
 
-1. Install Node.js 24.
-2. Start n8n: `npx n8n`, then open http://localhost:5678 and create your owner account.
-3. In a second terminal, start the shop: `node shop.js`, then open http://localhost:4000
-
-The best way to learn is to build both workflows yourself, as in the video. The JSON files are there to compare.
+- `docs/shop/index.html`: the shop. One page, no packages. Events go straight from the browser to your n8n.
+- `api/worker.js`: a small API for the HTTP Request part, running at https://shop-api.ambujsharma.com (`/payments` and `/report`).
+- `workflows/webhook-orders.json`: the finished webhook workflow.
+- `workflows/call-an-api.json`: an API call with Retry On Fail.
 
 ## Import the workflows
 
 1. In n8n, create a data table named `orders` with three columns: `payment_id` (string), `customer` (string), `amount` (number).
 2. Open a new workflow, click the three dots, choose Import, and pick a JSON file.
-3. Open the Insert row node and select your `orders` table. Check that the three boxes are filled: `{{ $json.body.payment_id }}`, `{{ $json.body.customer }}`, `{{ $json.body.amount }}`.
-4. Open the Webhook node, choose Header Auth, and create a credential. Name: `x-shop-secret`. Value: `demo-secret-123`.
-5. Publish the workflow. In the shop, choose Production URL and press the buttons.
+3. Open the Insert row node and select your `orders` table. Check the three boxes: `{{ $json.body.payment_id }}`, `{{ $json.body.customer }}`, `{{ $json.body.amount }}`.
+4. Open the Webhook node, choose Header Auth, and create a credential. Name: `x-shop-secret`. Value: any secret. Type the same secret in the shop.
+5. Publish the workflow, paste the Production URL in the shop, and press Pay.
 
 ## If something does not work
 
-- The shop shows 404: the Test URL works only while you press Listen. The Production URL works only after Publish.
-- The shop shows 403 on a normal payment: the credential name or value is different.
-- The shop shows 503: n8n is not running on http://localhost:5678.
-- You use n8n Cloud: the cloud cannot open your localhost. The webhook part still works. Start the shop with your own address, for example on Mac or Linux: `N8N_URL=https://yourname.app.n8n.cloud node shop.js`
+- **404**: the Test URL works only while you press Listen. The Production URL works only after Publish.
+- **403 on a normal payment**: the secret in the shop and in n8n are not the same.
+- **No answer**: n8n is not running, or Chrome was not allowed to reach your local network. Use Chrome on the same computer as n8n.
 
-`demo-secret-123` is only for this demo. Use a long random secret in real work, and check the signature that your payment company sends.
-
-Tested on n8n 2.50.15.
+With a real payment company, check the signature that they send. Tested on n8n 2.50.15.
 
 ## Licence
 

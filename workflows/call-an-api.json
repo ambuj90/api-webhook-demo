@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "url": "http://localhost:4000/report",
+        "url": "https://shop-api.ambujsharma.com/report",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
